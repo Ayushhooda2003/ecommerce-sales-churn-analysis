@@ -1,3 +1,32 @@
+## Dataset
+
+This project uses the [E-Commerce dataset on Kaggle](https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics?resource=download).
+Download the dataset from Kaggle and place these files in the project's `data/`
+directory:
+
+- `ecommerce_sales_customer_analytics_150k.csv`
+- `order_items.csv`
+- `customer_master.csv`
+- `product_catalog.csv`
+
+The expected local structure is:
+
+    data/
+    ├── ecommerce_sales_customer_analytics_150k.csv
+    ├── order_items.csv
+    ├── customer_master.csv
+    └── product_catalog.csv
+
+The raw CSV files are not included in this repository. After placing them in
+`data/`, install the requirements and run the analysis:
+
+    pip install -r requirements.txt
+    python run_all.py
+
+
+
+
+
 # E-Commerce Sales & Customer Churn Analysis
 
 SQL (SQLite) + Python (pandas, matplotlib, seaborn, scikit-learn) on a Kaggle
