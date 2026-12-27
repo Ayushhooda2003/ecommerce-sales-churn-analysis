@@ -32,8 +32,8 @@ Results go to `outputs/tables` (CSV) and `outputs/charts` (PNG).
 - `src/04_churn_analysis.py`: churn comparison and logistic regression
 
 ## Findings (completed orders)
-![Sales drop by month](outputs/charts/02_sales_drop_by_month.png)
-![Discount impact](outputs/charts/03_discount_impact.png)
+![Sales drop by month](02_sales_drop_by_month.png)
+![Discount impact](03_discount_impact.png)
 
 **Sales drop**
 - The largest fall is every January: -47.5% on average from December (about 1.81M).
