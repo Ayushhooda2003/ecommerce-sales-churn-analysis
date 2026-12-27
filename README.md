@@ -1,43 +1,25 @@
-## Dataset
-
-This project uses the [E-Commerce dataset on Kaggle](https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics?resource=download).
-Download the dataset from Kaggle and place these files in the project's `data/`
-directory:
-
-- `ecommerce_sales_customer_analytics_150k.csv`
-- `order_items.csv`
-- `customer_master.csv`
-- `product_catalog.csv`
-
-The expected local structure is:
-
-    data/
-    ├── ecommerce_sales_customer_analytics_150k.csv
-    ├── order_items.csv
-    ├── customer_master.csv
-    └── product_catalog.csv
-
-The raw CSV files are not included in this repository. After placing them in
-`data/`, install the requirements and run the analysis:
-
-    pip install -r requirements.txt
-    python run_all.py
-
-
-
-
 
 # E-Commerce Sales & Customer Churn Analysis
 
 SQL (SQLite) + Python (pandas, matplotlib, seaborn, scikit-learn) on a Kaggle
 e-commerce dataset: 138,116 orders, 397,569 line items, 2021-2025.
 
+## Dataset
+This project uses the [E-Commerce dataset on Kaggle](https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics?resource=download).
+The raw CSV files are not included in this repository.
+
 ## Run it
-1. Copy these four CSVs from the Kaggle archive into `data/`:
-   `ecommerce_sales_customer_analytics_150k.csv`, `order_items.csv`,
-   `customer_master.csv`, `product_catalog.csv`
-2. `pip install -r requirements.txt`
-3. `python run_all.py`
+1. Download the dataset and place these files in `data/`:
+   - `ecommerce_sales_customer_analytics_150k.csv`
+   - `order_items.csv`
+   - `customer_master.csv`
+   - `product_catalog.csv`
+2. Install the requirements and run the analysis from the project folder:
+
+```bash
+pip install -r requirements.txt
+python run_all.py
+```
 
 Results go to `outputs/tables` (CSV) and `outputs/charts` (PNG).
 
@@ -50,6 +32,9 @@ Results go to `outputs/tables` (CSV) and `outputs/charts` (PNG).
 - `src/04_churn_analysis.py`: churn comparison and logistic regression
 
 ## Findings (completed orders)
+![Sales drop by month](outputs/charts/02_sales_drop_by_month.png)
+![Discount impact](outputs/charts/03_discount_impact.png)
+
 **Sales drop**
 - The largest fall is every January: -47.5% on average from December (about 1.81M).
   The biggest single one was January 2022: -1.995M (-49.95%).
@@ -81,12 +66,3 @@ Results go to `outputs/tables` (CSV) and `outputs/charts` (PNG).
   Margins are overstated if tax is passed on to the government.
 - Currency codes vary by country; amounts are summed as if already in one currency.
 - Discount results are associations, not proof of cause.
-
-## Resume bullets
-- Analyzed 138,000+ e-commerce orders (397,000+ line items) using SQL and Python
-  (pandas) to measure seasonal revenue trends, identifying a recurring ~47%
-  December-to-January sales drop.
-- Quantified the effect of discounting on profitability: line-item margin fell
-  from 53% with no discount to below zero above 50% off.
-- Built a leakage-free churn test (SQL features, logistic regression) and showed
-  that available order history did not predict churn (ROC-AUC 0.50).
