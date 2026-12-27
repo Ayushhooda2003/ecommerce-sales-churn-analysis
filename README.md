@@ -64,5 +64,9 @@ Results go to `outputs/tables` (CSV) and `outputs/charts` (PNG).
   orders table; discount and category analysis use line items.
 - `profit` equals net sales - product cost - shipping, so it still includes tax.
   Margins are overstated if tax is passed on to the government.
-- Currency codes vary by country; amounts are summed as if already in one currency.
+- - **Currency:** orders carry seven currency codes, but unit prices are identical
+  across them, so amounts appear to share one base unit. No exchange rates are
+  applied, and the unit is not confirmed. The January fall (33-53%), February low
+  and lower margin at 40-50% discount hold within every code. The November profit
+  fall does not hold for CAD or EUR.
 - Discount results are associations, not proof of cause.
